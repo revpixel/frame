@@ -24,8 +24,14 @@ After a capture, a result tab opens where you can:
 - **Save** as PNG, JPEG or WebP
 - **Crop**
 - **Redact**: drag boxes over anything sensitive, as solid blocks or heavy pixelation
-- **Annotate**: arrow, rectangle, freehand, text and highlight, with a few colours (red, yellow, blue, green, white, black, or pick your own), three stroke widths and three text sizes. Annotations become part of the image, just like crop and redact.
-- **Undo** any edit
+- **Annotate**: arrow, rectangle, freehand, text and highlight, with a few colours (red, yellow, blue, green, white, black, or pick your own), three stroke widths and three text sizes.
+- **Numbered steps**: click to drop 1, 2, 3… markers. Delete one and the rest renumber with no gaps; reorder them with ◀ ▶ (or `[` `]`). Moving a marker never changes its number.
+- **Spotlight**: drag a rectangle or ellipse; everything else is dimmed (35%, 55% or 75%).
+- **Magnify**: drag over a small detail; a 1.5×–4× callout appears beside it, with an optional connector line. Move the callout and its source separately. It copies pixels straight from the full-resolution capture, so whole-number zooms stay sharp.
+- **Emoji**: a searchable picker with every Unicode emoji, categories and skin tones. It's bundled inside FRAME and works offline.
+- **Cursor or click**: place a mouse pointer, or a pointer with a click ring, to show where to click.
+- **Select** any annotation to move it, resize it from its corners (or drag an arrow's ends), change its colour or size, or delete it. Double-click text to edit it. Annotations stay editable until you save or copy.
+- **Undo** and **Redo** any edit
 
 ### Keyboard shortcuts
 
@@ -36,7 +42,7 @@ After a capture, a result tab opens where you can:
 | `Alt+Shift+A` | Select area |
 | `Alt+Shift+V` | Visible |
 
-Change them at `chrome://extensions/shortcuts`. In the result tab: `C` crop, `R` redact, `A` annotate, `Z` zoom, `Ctrl+Z` undo, `Ctrl+C` copy, `Ctrl+S` save (`Ctrl+Shift+S` saves all parts).
+Change them at `chrome://extensions/shortcuts`. In the result tab: `C` crop, `R` redact, `A` annotate, `Z` zoom, `Ctrl+Z` undo, `Ctrl+Shift+Z` or `Ctrl+Y` redo, `Ctrl+C` copy, `Ctrl+S` save (`Ctrl+Shift+S` saves all parts). While annotating: `V` select, `Delete` removes the selected annotation, arrow keys nudge it (`Shift` for 10 px), `[` `]` move a numbered step earlier or later, `Esc` deselects, then finishes.
 
 ### Settings
 
@@ -67,6 +73,9 @@ Saving uses the browser's normal download / save dialog, and copying uses the st
 - Stay on the tab during a full-page capture or a countdown; switching tabs stops it cleanly.
 - Very long pages are capped at 150,000 px (or 120 screens). Infinite-scroll feeds are captured as far as they had loaded.
 - Select Area works within the visible part of the page. For a taller region, take a Full Page capture and crop it.
+- Emoji are drawn with your operating system's emoji font, so a stamp looks like it does in the picker on your computer, and different on Windows, macOS and Linux. Windows has no flag emoji, so flags are drawn as two letters there (🇨🇦 becomes "CA").
+- Annotations sit on top of the image: a redaction hides the screenshot underneath, not annotations drawn over it. Magnify shows the screenshot (after redaction), never annotations, so it can't reveal what was redacted.
+- All spotlights in an image share one dimmed layer, so they share one dimming strength.
 
 ## Install
 
@@ -82,7 +91,7 @@ Works in Chrome 116+ and other Chromium browsers (Edge, Brave, Vivaldi, Arc).
 
 ## Development
 
-The extension is plain HTML, CSS and JavaScript in `src/`: no framework, no build step, no runtime dependencies. You can read all of it.
+The extension is plain HTML, CSS and JavaScript in `src/`: no framework and no build step. Its one third-party component, the emoji picker ([emoji-picker-element](https://github.com/nolanlawson/emoji-picker-element), Apache-2.0) and its emoji data, is copied into `src/vendor/` by `npm run vendor`, with its CDN default replaced by the bundled file. You can read all of it.
 
 ```
 src/
@@ -95,10 +104,16 @@ src/
     delay.js           the countdown timing (unit-tested without real waiting)
     store.js           hands captures to the result tab via IndexedDB
     settings.js  filename.js  metadata.js  diagnostics.js
-  popup/  result/  options/
+  result/
+    result.js          the viewer: crop, redact, annotate, select, undo/redo, save, copy
+    annotations.js     every annotation kind: drawing, hit-testing, moving, resizing, step numbering
+    emoji.js           opens the bundled emoji picker
+  vendor/
+    emoji-picker-element/  the picker and its English emoji data (Apache-2.0), bundled
+  popup/  options/
   fonts/  icons/
-tests/                 Puppeteer end-to-end tests (capture, delay, annotate) with fixture pages + unit tests
-tools/                 icon rendering, screenshots, packaging
+tests/                 Puppeteer end-to-end tests (capture, delay, annotate, tools) with fixture pages + unit tests
+tools/                 icon rendering, screenshots, packaging, vendoring the emoji picker
 ```
 
 Dev tooling needs Node.js 20+.
@@ -107,6 +122,7 @@ Dev tooling needs Node.js 20+.
 npm install
 npm test            # unit + end-to-end tests in Chrome for Testing
 npm run package     # dist/frame-<version>.zip for the Chrome Web Store
+npm run store-shots # dist/store/*.png, 1280×800 listing screenshots of a made-up demo page
 ```
 
 Set `FRAME_DPR=2` to run the end-to-end tests on a simulated HiDPI screen. If Puppeteer can't download Chrome for Testing, set `PUPPETEER_EXECUTABLE_PATH` to a Chromium that allows automation.

@@ -29,6 +29,9 @@
 				<button class="btn ghost" id="undo" type="button" title="Undo (Ctrl+Z)" disabled>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" /></svg>Undo
 				</button>
+				<button class="btn ghost" id="redo" type="button" title="Redo (Ctrl+Shift+Z)" disabled>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5" /><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13" /></svg>Redo
+				</button>
 				<button class="btn ghost" id="zoom" type="button" title="Toggle fit / actual size (Z)">
 					<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3M8 11h6M11 8v6" /></svg><span>100%</span>
 				</button>
@@ -59,13 +62,20 @@
 				<label><input type="radio" name="rstyle" value="pixelate" /> Pixelate</label>
 			</span>
 			<span class="annot" id="annot" hidden>
-				<span class="seg" id="shapes" role="group" aria-label="Annotation tool">
-					<button type="button" data-shape="arrow" title="Arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5m0 0h-8m8 0v8" /></svg>Arrow</button>
-					<button type="button" data-shape="rect" title="Rectangle"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="1" /></svg>Rectangle</button>
-					<button type="button" data-shape="pen" title="Freehand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3-6 5-9 7-9 3 0-1 9 2 9 2 0 4-4 5-6s2-3 4-3" /></svg>Freehand</button>
-					<button type="button" data-shape="text" title="Text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6" /></svg>Text</button>
-					<button type="button" data-shape="highlight" title="Highlight"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="1" fill="currentColor" stroke="none" opacity=".35" /><path d="M3 20h18" /></svg>Highlight</button>
+				<span class="seg tools-seg" id="shapes" role="group" aria-label="Annotation tool">
+					<button type="button" data-shape="select" title="Select and move (V)" aria-label="Select and move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v15l4-3.6 2.7 5.6 2.4-1.1-2.6-5.5H18z" /></svg></button>
+					<button type="button" data-shape="arrow" title="Arrow" aria-label="Arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5m0 0h-8m8 0v8" /></svg></button>
+					<button type="button" data-shape="rect" title="Rectangle" aria-label="Rectangle"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="1" /></svg></button>
+					<button type="button" data-shape="pen" title="Freehand" aria-label="Freehand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3-6 5-9 7-9 3 0-1 9 2 9 2 0 4-4 5-6s2-3 4-3" /></svg></button>
+					<button type="button" data-shape="text" title="Text" aria-label="Text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6" /></svg></button>
+					<button type="button" data-shape="highlight" title="Highlight" aria-label="Highlight"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="1" fill="currentColor" stroke="none" opacity=".35" /><path d="M3 20h18" /></svg></button>
+					<button type="button" data-shape="step" title="Numbered step" aria-label="Numbered step"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M10.5 9.5L12.5 8v8" /></svg></button>
+					<button type="button" data-shape="spotlight" title="Spotlight" aria-label="Spotlight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3z" fill="currentColor" stroke="none" opacity=".28" /><ellipse cx="12" cy="12" rx="5.5" ry="4" fill="var(--surface-solid)" /></svg></button>
+					<button type="button" data-shape="magnify" title="Magnify" aria-label="Magnify"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="11" y="10" width="10" height="11" rx="2" /><path d="M10 10l1.5 1.5" /></svg></button>
+					<button type="button" data-shape="emoji" title="Emoji" aria-label="Emoji"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01" /></svg></button>
+					<button type="button" data-shape="pointer" title="Cursor or click" aria-label="Cursor or click"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7v11.5l3-2.7 2 4.4 1.9-.9-2-4.3H18z" /><path d="M4.5 7.5a5 5 0 0 1 2.5-3M3.5 12a8.5 8.5 0 0 1 0-1" /></svg></button>
 				</span>
+				<span class="hint" id="annot-hint" hidden></span>
 				<span class="swatches" id="colors" role="group" aria-label="Colour">
 					<button type="button" data-color="#ef4444" style="--c: #ef4444" title="Red"></button>
 					<button type="button" data-color="#facc15" style="--c: #facc15" title="Yellow"></button>
@@ -85,6 +95,37 @@
 					<button type="button" data-size="24" title="Medium text">M</button>
 					<button type="button" data-size="36" title="Large text">L</button>
 				</span>
+				<button type="button" class="btn ghost emoji-pick" id="emoji-pick" aria-haspopup="dialog" aria-expanded="false" title="Choose an emoji" hidden><span class="glyph" id="emoji-glyph">🙂</span>Choose…</button>
+				<span class="seg small" id="variants" role="group" aria-label="Pointer" hidden>
+					<button type="button" data-variant="cursor" title="Cursor">Cursor</button>
+					<button type="button" data-variant="click" title="Click">Click</button>
+				</span>
+				<span class="seg small" id="spot-shapes" role="group" aria-label="Spotlight shape" hidden>
+					<button type="button" data-spot="rect" title="Rectangle spotlight">Rect</button>
+					<button type="button" data-spot="ellipse" title="Ellipse spotlight">Ellipse</button>
+				</span>
+				<span class="seg small" id="dims" role="group" aria-label="Dimming" hidden>
+					<button type="button" data-dim="0.35" title="Light dimming">35%</button>
+					<button type="button" data-dim="0.55" title="Medium dimming">55%</button>
+					<button type="button" data-dim="0.75" title="Strong dimming">75%</button>
+				</span>
+				<span class="seg small" id="zooms" role="group" aria-label="Magnification" hidden>
+					<button type="button" data-zoom="1.5" title="1.5× magnification">1.5×</button>
+					<button type="button" data-zoom="2" title="2× magnification">2×</button>
+					<button type="button" data-zoom="3" title="3× magnification">3×</button>
+					<button type="button" data-zoom="4" title="4× magnification">4×</button>
+				</span>
+				<label class="check" id="connector-wrap" hidden><input type="checkbox" id="connector" checked /> Connector</label>
+				<span class="step-order" id="step-order" hidden>
+					<span class="mono" id="step-label">Step 1 of 1</span>
+					<span class="seg small" role="group" aria-label="Step order">
+						<button type="button" id="step-earlier" title="Earlier in the sequence ([)" aria-label="Earlier step">◀</button>
+						<button type="button" id="step-later" title="Later in the sequence (])" aria-label="Later step">▶</button>
+					</span>
+				</span>
+				<button type="button" class="btn ghost" id="delete-sel" title="Delete (Del)" hidden>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></svg>Delete
+				</button>
 			</span>
 			<span class="spacer"></span>
 			<button class="btn primary" id="annot-done" type="button" hidden>Done <kbd>Esc</kbd></button>

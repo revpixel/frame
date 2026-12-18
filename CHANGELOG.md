@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0
+
+Annotation update.
+
+- Annotations are now objects you can select, move, resize, restyle and delete until you save or copy, with Redo (`Ctrl+Shift+Z` / `Ctrl+Y`) alongside Undo.
+- New annotation tools: numbered steps (automatic renumbering, reorder with ◀ ▶ or `[` `]`), spotlight (rectangle or ellipse, adjustable dimming), magnify (1.5×–4× callout with optional connector, sampled from the full-resolution capture), emoji stamps (bundled offline picker: search, categories, skin tones), and cursor / click markers.
+- Annotations now always sit above redactions; magnify shows redactions, never what's under them.
+- Bundled emoji-picker-element 1.30.2 and its English emoji data (Apache-2.0). No new permissions; no network requests.
+
 ## 1.0.0
 
 First release.

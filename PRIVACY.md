@@ -13,6 +13,7 @@ To take a screenshot, FRAME has to work with some of your data. All of it stays 
 | **Website content**: the screenshot of the page you chose to capture | That's what FRAME is for. It captures, then crops, redacts or annotates what you asked it to. | In memory, and briefly in the extension's own local database (IndexedDB) so the result tab can open it | Deleted when you close the result tab. Anything left behind (for example after a crash) is deleted by FRAME's next capture once it's over 24 hours old, or when FRAME is removed. |
 | **The page's URL and title** | To build the filename (for example `github.com_2026-11-25_09-41-03.png`), and to write into the file if you turn on capture metadata | Alongside the capture above | Same as the capture |
 | **Your settings** (capture mode, delay, format, quality, save behavior, filename template, metadata on/off) | So FRAME remembers your choices | Chrome's extension storage on your device. If you've turned on Chrome Sync, Chrome syncs it to your own Google account like any extension setting. The developer can't see it. | Until you change it or remove FRAME |
+| **Emoji you've used** (a count per emoji) | So the emoji picker can show your most-used emoji first | The picker's own database (IndexedDB) inside the extension, on your device, along with the emoji list it ships with. No screenshot, URL or page information. | Until you remove FRAME |
 | **A summary of the last capture** (mode, image size, number of screens, timing, any error code) | So "Copy diagnostic info" can help with a bug report | Chrome's extension storage on your device. It contains no URL, title or image. | Replaced by the next capture; removed with FRAME |
 
 FRAME only touches a page when **you** start a capture on it (by clicking FRAME or using its keyboard shortcut). It doesn't run on pages in the background, doesn't read text from the page, and doesn't keep a history of the pages you've captured.
@@ -30,7 +31,7 @@ What happens after that is up to you. FRAME never uploads or shares anything.
 
 ## Network
 
-FRAME makes no network requests. It has no analytics, telemetry, crash reporting, ads, remote fonts, CDNs or remote code. The only web addresses in FRAME are links on its settings page (to its GitHub repository and Cyberdyne Network), and they open only if you click them.
+FRAME makes no network requests. It has no analytics, telemetry, crash reporting, ads, remote fonts, CDNs or remote code. The emoji picker and its emoji list are bundled inside FRAME, so searching for an emoji happens on your device. The only web addresses in FRAME are links on its settings page (to its GitHub repository and Cyberdyne Network), and they open only if you click them.
 
 ## Capture metadata
 

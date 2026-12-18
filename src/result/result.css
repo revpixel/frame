@@ -146,10 +146,65 @@ canvas { display: block; height: auto; }
 .swatches .custom input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; border: 0; padding: 0; }
 .swatches [aria-pressed="true"] { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
-.preview { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; display: none; }
+/* Sized and placed by script to cover only the visible part of the image. */
+.preview { position: absolute; left: 0; top: 0; pointer-events: none; display: none; }
 .annotating .preview { display: block; }
 .annotating .overlay { cursor: crosshair; }
 .annotating.shape-text .overlay { cursor: text; }
+.annotating.shape-select .overlay { cursor: default; }
+
+/* Icon-only tool buttons: eleven tools stay on one compact row. Names are in title and aria-label. */
+.tools-seg button { padding: 0 7px; }
+.seg button:disabled { opacity: 0.4; cursor: default; background: transparent; }
+#annot-hint { order: 1; } /* after the options, so they stay next to the tools */
+.check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; }
+.check input { accent-color: var(--cyan); margin: 0; }
+.step-order { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+.emoji-pick .glyph { font: 17px/1 "Twemoji Mozilla", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+
+/* Selection: a dashed box with corner handles (or end handles for arrows). */
+.sel { position: absolute; box-sizing: border-box; outline: 1px dashed var(--cyan); outline-offset: 3px; pointer-events: none; }
+.sel.bare { outline: none; }
+.h {
+	position: absolute;
+	width: 10px;
+	height: 10px;
+	margin: -5px 0 0 -5px;
+	box-sizing: border-box;
+	border: 1.5px solid var(--cyan);
+	border-radius: 2px;
+	background: #ffffff;
+	pointer-events: auto;
+	touch-action: none;
+}
+.sel .h-nw { left: -3px; top: -3px; cursor: nwse-resize; }
+.sel .h-ne { left: calc(100% + 3px); top: -3px; cursor: nesw-resize; }
+.sel .h-sw { left: -3px; top: calc(100% + 3px); cursor: nesw-resize; }
+.sel .h-se { left: calc(100% + 3px); top: calc(100% + 3px); cursor: nwse-resize; }
+.h-p0, .h-p1 { border-radius: 50%; cursor: move; }
+.sel-src { position: absolute; box-sizing: border-box; outline: 1px dashed var(--cyan); outline-offset: 2px; cursor: move; pointer-events: auto; }
+
+/* Emoji picker popover (emoji-picker-element, themed to match) */
+.emoji-pop { position: fixed; z-index: 20; border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; line-height: normal; }
+.emoji-pop emoji-picker {
+	--background: var(--surface-solid);
+	--border-color: var(--border);
+	--border-size: 1px;
+	--input-border-color: var(--border-strong);
+	--input-font-color: var(--text);
+	--input-placeholder-color: var(--muted);
+	--input-border-radius: 8px;
+	--outline-color: var(--cyan);
+	--indicator-color: var(--cyan);
+	--button-hover-background: var(--surface-hover);
+	--button-active-background: color-mix(in srgb, var(--cyan) 18%, transparent);
+	--category-font-color: var(--muted);
+	--num-columns: 8;
+	--emoji-size: 1.35rem;
+	width: 22rem;
+	height: 22rem;
+	font-family: var(--font-sans);
+}
 .text-input {
 	position: absolute;
 	min-width: 4ch;

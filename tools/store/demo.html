@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Orbit · Project settings</title>
+<style>
+	* { box-sizing: border-box; }
+	body { margin: 0; font: 15px/1.45 system-ui, "Segoe UI", sans-serif; color: #1f2937; background: #f3f4f6; display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+	nav { background: #111827; color: #d1d5db; padding: 22px 16px; }
+	nav b { display: block; color: #fff; font-size: 19px; margin: 0 8px 26px; letter-spacing: .02em; }
+	nav a { display: block; padding: 9px 10px; border-radius: 8px; color: inherit; text-decoration: none; margin-bottom: 2px; }
+	nav a.on { background: #374151; color: #fff; }
+	main { padding: 28px 40px; }
+	h1 { margin: 0 0 4px; font-size: 26px; }
+	.sub { color: #6b7280; margin: 0 0 24px; }
+	.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 22px; }
+	.card { background: #fff; border-radius: 12px; padding: 18px 20px; box-shadow: 0 1px 2px #0001; }
+	.card small { color: #6b7280; } .card div { font-size: 28px; font-weight: 650; margin-top: 4px; }
+	.up { color: #059669; font-size: 13px; font-weight: 600; }
+	section { background: #fff; border-radius: 12px; padding: 22px 24px; box-shadow: 0 1px 2px #0001; }
+	h2 { margin: 0 0 16px; font-size: 17px; }
+	.row { display: grid; grid-template-columns: 200px 1fr; align-items: center; padding: 12px 0; border-top: 1px solid #f0f1f3; }
+	.row:first-of-type { border: 0; }
+	label { color: #4b5563; font-weight: 550; }
+	input[type=text] { font: inherit; padding: 8px 11px; border: 1px solid #d1d5db; border-radius: 8px; width: 380px; background: #fff; }
+	code { font: 13px ui-monospace, Consolas, monospace; background: #f3f4f6; padding: 8px 11px; border-radius: 8px; display: inline-block; }
+	.toggle { display: inline-flex; width: 38px; height: 22px; border-radius: 11px; background: #d1d5db; padding: 3px; vertical-align: middle; }
+	.toggle.on { background: #2563eb; justify-content: flex-end; }
+	.toggle i { width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+	.hint { color: #6b7280; font-size: 13px; margin-left: 10px; }
+	.actions { margin-top: 18px; display: flex; gap: 10px; }
+	button { font: inherit; font-weight: 600; border: 0; border-radius: 8px; padding: 9px 18px; background: #2563eb; color: #fff; }
+	button.ghost { background: #e5e7eb; color: #111827; }
+</style>
+</head>
+<body>
+<nav>
+	<b>◎ Orbit</b>
+	<a>Overview</a><a>Deployments</a><a>Analytics</a><a>Team</a><a class="on">Settings</a><a>Billing</a>
+</nav>
+<main>
+	<h1>Project settings</h1>
+	<p class="sub">orbit-web · production</p>
+	<div class="cards">
+		<div class="card"><small>Requests today</small><div>184,203 <span class="up">▲ 12%</span></div></div>
+		<div class="card"><small>Median response</small><div>86 ms</div></div>
+		<div class="card"><small>Uptime (30 days)</small><div>99.98%</div></div>
+	</div>
+	<section>
+		<h2>General</h2>
+		<div class="row"><label>Project name</label><div><input type="text" value="orbit-web"></div></div>
+		<div class="row"><label>Owner email</label><div><input type="text" value="sam.rivera@example.com"></div></div>
+		<div class="row"><label>API key</label><div><code>orb_7Hq2v9XcR4mLp8Zt1bNw6YeK</code></div></div>
+		<div class="row"><label>Auto-deploy</label><div><span class="toggle on"><i></i></span><span class="hint">Deploy every push to main</span></div></div>
+		<div class="row"><label>Preview links</label><div><span class="toggle"><i></i></span><span class="hint">Share a link for every branch</span></div></div>
+		<div class="actions"><button>Save changes</button><button class="ghost">Cancel</button></div>
+	</section>
+</main>
+</body>
+</html>

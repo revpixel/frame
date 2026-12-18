@@ -1,6 +1,6 @@
 # FRAME architecture
 
-FRAME is a Manifest V3 extension written in plain HTML, CSS and JavaScript (ES modules). There is no build step, no framework and no runtime dependency: the `src/` folder is the extension, byte for byte.
+FRAME is a Manifest V3 extension written in plain HTML, CSS and JavaScript (ES modules). There is no build step and no framework: the `src/` folder is the extension, byte for byte. The one third-party component is the emoji picker (emoji-picker-element, Apache-2.0), vendored into `src/vendor/` with its emoji data so it never downloads anything.
 
 ## File structure
 
@@ -19,7 +19,11 @@ src/
     metadata.js          optional PNG / JPEG / WebP text metadata
     diagnostics.js       "Copy diagnostic info" text
   popup/                 three buttons, nothing else
-  result/                viewer: copy, save, crop, redact
+  result/
+    result.js            viewer: copy, save, crop, redact, annotate, select, undo/redo
+    annotations.js       annotation kinds: draw, hit-test, move, resize, step numbering
+    emoji.js             lazy-loads the vendored emoji picker
+  vendor/emoji-picker-element/  picker.js, database.js, data.json (local), licences
   options/               settings + About / Help
   fonts/                 Space Grotesk + JetBrains Mono (OFL, bundled)
   icons/                 PNG icons
@@ -33,9 +37,13 @@ tests/                   Puppeteer harness + fixture pages (dev only, not shippe
 2. The worker injects `lib/capture-page.js` into the active tab, which prepares the page and answers questions ("scroll to y", "how big are you").
 3. The worker calls `chrome.tabs.captureVisibleTab` for each viewport, draws each tile straight into an `OffscreenCanvas` (so tiles are never all held in memory), and encodes PNG blobs.
 4. Blobs go into IndexedDB (extension-origin, local only). The worker opens `result/result.html?id=…`.
-5. The result page reads the blob. Every edit (crop, redact, and each annotation) is one entry in a per-part edit list that is replayed in order onto the original capture, so undo is "drop the last entry" and Redact → Annotate → Crop just works. Annotations are drawn straight into the image (no layers); a lightweight preview canvas at screen resolution shows a shape while it's being drawn. Edits happen on a canvas, and saving / copying use browser APIs on that page. The stored capture is deleted when the result tab closes (and anything older than 24 hours is swept on every new capture).
+5. The result page reads the blob. Each part then has two layers:
+   - **Image**: crop and redact, an ordered list replayed onto the original capture. The result (the "base") is cached and rebuilt only when that list changes.
+   - **Annotations**: a list of plain objects (arrow, rectangle, freehand, text, highlight, numbered step, emoji, cursor/click, spotlight, magnify), drawn on top of the base in list order. Spotlights are one dimmed layer drawn first, so they dim the screenshot but not annotations. Magnify samples the full-resolution base, so it never includes annotations (no feedback loops) and shows redactions rather than what's under them. Step numbers are each marker's rank by its `seq` value, independent of position and drawing order, so deleting, undoing and reordering renumber without gaps. A crop shifts every annotation with the picture.
 
-Nothing leaves the machine. There is no `fetch`, no remote URL in any page, and the default MV3 content-security policy blocks remote code.
+   Every edit, including a move, resize or style change, records a snapshot of both lists, so Undo and Redo walk back and forth through them. The Select tool hit-tests the objects (topmost first, spotlights last) and shows DOM handles positioned in percentages. While something is being drawn or dragged, the full-size canvas shows only the base and the annotations are drawn on a preview canvas that covers just the visible part of the image, so dragging stays fast on very tall captures. Save and Copy compose base + annotations at full resolution into a fresh canvas; that is exactly what the screen shows. The stored capture is deleted when the result tab closes (and anything older than 24 hours is swept on every new capture).
+
+Nothing leaves the machine. There is no remote URL in any page, and the default MV3 content-security policy blocks remote code. The only `fetch` is the emoji picker reading its own bundled `data.json` from the extension package; the picker caches that data, and counts of the emoji you use (for its "Frequently used" row), in its own IndexedDB database in the extension's storage.
 
 ## Permissions
 
@@ -70,13 +78,15 @@ That is the whole list. Deliberately **not** requested:
 | **Switching tabs mid-capture** | `captureVisibleTab` shoots whatever tab is showing, so the worker checks the tab is still visible before every tile and stops with a clear error if not. Frame waits fall back to timers because `requestAnimationFrame` pauses in background tabs. |
 | **Restoring the page** | Original scroll position, inline styles and `loading` attributes are restored in a `finally`, including when a capture fails. |
 
-## v1 scope
+## Scope
 
-**In v1:** Full Page, Select Area, Visible; capture delay (Off/3/5/10 s); result viewer with copy, PNG/JPEG/WebP, crop, redact (solid or pixelate), annotate (arrow, rectangle, freehand, text, highlight), undo; filename templates; optional embedded metadata (PNG text chunks, JPEG comment, WebP XMP); settings; About/Help with GitHub links; diagnostic info; keyboard shortcuts.
+**In 1.0:** Full Page, Select Area, Visible; capture delay (Off/3/5/10 s); result viewer with copy, PNG/JPEG/WebP, crop, redact (solid or pixelate), annotate (arrow, rectangle, freehand, text, highlight), undo; filename templates; optional embedded metadata (PNG text chunks, JPEG comment, WebP XMP); settings; About/Help with GitHub links; diagnostic info; keyboard shortcuts.
+
+**Added in 1.2:** editable annotations (select, move, resize, restyle, delete) with redo; numbered steps with automatic renumbering and reordering; spotlight (rectangle or ellipse); magnify callouts; emoji stamps from a bundled offline picker; cursor and click markers.
 
 **Deferred (deliberately):**
 
-- Select Area larger than the viewport (scroll-while-selecting). v1 selects within the visible viewport; use Full Page + Crop for taller regions.
+- Select Area larger than the viewport (scroll-while-selecting). FRAME selects within the visible viewport; use Full Page + Crop for taller regions.
 - Capturing cross-origin iframes' own inner scroll, and nested scroll containers beyond the single primary one.
 - PDF export.
 - Capturing multiple tabs at once.

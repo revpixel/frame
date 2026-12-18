@@ -1,16 +1,20 @@
 {
   "name": "frame-extension",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "Dev tooling for FRAME. The extension itself (src/) has no dependencies.",
   "type": "module",
   "scripts": {
     "test": "node --test --test-concurrency=1 tests/",
     "icons": "node tools/icons.mjs",
     "screens": "node tools/screens.mjs",
-    "package": "node tools/package.mjs"
+    "package": "node tools/package.mjs",
+    "vendor": "node tools/vendor-emoji.mjs",
+    "store-shots": "node tools/store-shots.mjs"
   },
   "devDependencies": {
+    "emoji-picker-element": "1.30.2",
+    "emoji-picker-element-data": "1.9.0",
     "puppeteer": "^24.0.0"
   }
 }
