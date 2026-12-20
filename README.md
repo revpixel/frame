@@ -8,6 +8,10 @@ FRAME is a small Chrome extension that takes screenshots: the full page, an area
 
 Part of [Cyberdyne Network](https://cyberdynenetwork.com/).
 
+[![Add to Chrome from the Chrome Web Store](docs/store-button.svg)](https://chromewebstore.google.com/detail/frame/illlabpbbmofgjmhkiglaknoeadmegng)
+
+It's free on the Chrome Web Store. Want to make it your own? Fork it and [install from source](#install).
+
 ## What it does
 
 | | |
